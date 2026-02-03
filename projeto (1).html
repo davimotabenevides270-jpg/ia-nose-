@@ -1,0 +1,321 @@
+<!DOCTYPE html><html><head><style>body { margin: 0; }
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-family: system-ui;
+  gap: 1rem;
+}
+h1 { font-size: 2.5rem; }
+button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  background: white;
+  color: #667eea;
+  font-weight: bold;
+  cursor: pointer;
+}
+#num { font-size: 3rem; font-weight: bold; }</style></head><body><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Premium Mobile</title>
+    <style>
+        :root {
+            --primary: #FF1493;
+            --secondary: #FF69B4;
+            --accent: #FFB6C1;
+            --dark: #1a1a2e;
+            --glass: rgba(255,255,255,0.1);
+            --neon: #FF00FF;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            overflow: hidden;
+        }
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--neon);
+        }
+        .container {
+            display: flex;
+            height: calc(100vh - 70px);
+            overflow: hidden;
+        }
+        .editor-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid rgba(255,255,255,0.1);
+        }
+        .editor-section:last-child {
+            border-right: none;
+            background: white;
+        }
+        .label {
+            background: var(--dark);
+            color: var(--primary);
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        textarea {
+            flex: 1;
+            background: var(--dark);
+            color: #f8f8f2;
+            border: none;
+            padding: 15px;
+            font-size: 13px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+        }
+        textarea::-webkit-scrollbar {
+            width: 6px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        #preview {
+            flex: 1;
+            border: none;
+            background: white;
+            overflow: auto;
+        }
+        .controls {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,20,147,0.4);
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,20,147,0.6);
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .editor-section {
+                border-right: none;
+                border-bottom: 2px solid rgba(255,255,255,0.1);
+                height: 25%;
+            }
+            .editor-section:last-child {
+                height: 50%;
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="tab active" onclick="switchTab('html')">HTML</button>
+        <button class="tab" onclick="switchTab('css')">CSS</button>
+        <button class="tab" onclick="switchTab('js')">JS</button>
+    </div>
+    
+    <div class="container">
+        <!-- HTML Editor -->
+        <div class="editor-section" id="html-editor">
+            <div class="label">HTML</div>
+            <textarea id="html-code" placeholder="Digite seu HTML aqui...">
+<h1 style="color: #FF1493; text-align: center;">Editor Premium Mobile! 🎨</h1>
+<p>Perfeito para celular - edite ao vivo!</p>
+<button onclick="alert('Teste funcionando!')">Clique Aqui</button>
+            </textarea>
+        </div>
+
+        <!-- CSS Editor -->
+        <div class="editor-section" id="css-editor">
+            <div class="label">CSS</div>
+            <textarea id="css-code" placeholder="Digite seu CSS aqui...">
+h1 {
+    animation: glow 2s infinite;
+    text-shadow: 0 0 20px #FF1493;
+}
+@keyframes glow {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg); }
+}
+button {
+    background: linear-gradient(45deg, #FF1493, #FF69B4);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+}
+            </textarea>
+        </div>
+
+        <!-- JS Editor -->
+        <div class="editor-section" id="js-editor">
+            <div class="label">JavaScript</div>
+            <textarea id="js-code" placeholder="Digite seu JS aqui...">
+// Clique no botão do preview para testar!
+console.log('Editor funcionando perfeitamente!');
+
+// Adiciona efeito no preview
+document.addEventListener('DOMContentLoaded', () => {
+    const h1 = document.querySelector('h1');
+    h1.addEventListener('click', () => {
+        h1.style.transform = 'scale(1.2) rotate(5deg)';
+        setTimeout(() => {
+            h1.style.transform = 'scale(1)';
+        }, 300);
+    });
+});
+            </textarea>
+        </div>
+
+        <!-- Preview -->
+        <div class="editor-section">
+            <div class="label" style="background: rgba(255,20,147,0.1); color: #FF1493;">PREVIEW</div>
+            <iframe id="preview"></iframe>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="formatCode()">Formatar</button>
+        <button class="btn" onclick="runJS()">Executar JS</button>
+        <button class="btn" onclick="clearAll()">Limpar Tudo</button>
+    </div>
+
+    <script>
+        const htmlCode = document.getElementById('html-code');
+        const cssCode = document.getElementById('css-code');
+        const jsCode = document.getElementById('js-code');
+        const preview = document.getElementById('preview');
+
+        function updatePreview() {
+            const html = htmlCode.value || '<h1>Editor Premium Mobile</h1>';
+            const css = `<style>${cssCode.value}</style>`;
+            const script = `<script>${jsCode.value}</script>`;
+            
+            preview.contentDocument.body.innerHTML = css + html + script;
+        }
+
+        // Listeners para update ao vivo
+        htmlCode.addEventListener('input', updatePreview);
+        cssCode.addEventListener('input', updatePreview);
+        jsCode.addEventListener('input', updatePreview);
+
+        // Inicializa preview
+        updatePreview();
+
+        // Switch tabs
+        function switchTab(type) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll para o editor correto (desktop)
+            const editor = document.getElementById(type + '-editor');
+            editor.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Formatar código
+        function formatCode() {
+            const active = document.querySelector('.tab.active').textContent;
+            const textarea = document.getElementById(active.toLowerCase() + '-code');
+            
+            if (active === 'HTML') {
+                textarea.value = textarea.value.replace(/></g, '>
+<');
+            } else if (active === 'CSS' || active === 'JS') {
+                textarea.value = textarea.value.replace(/;/g, ';
+  ').replace(/{/g, ' {
+  ');
+            }
+            updatePreview();
+        }
+
+        // Executar JS direto na página atual
+        function runJS() {
+            try {
+                eval(jsCode.value);
+                alert('✅ JS executado com sucesso!');
+            } catch(e) {
+                alert('❌ Erro: ' + e.message);
+            }
+        }
+
+        // Limpar tudo
+        function clearAll() {
+            if(confirm('Limpar todos os editores?')) {
+                htmlCode.value = '';
+                cssCode.value = '';
+                jsCode.value = '';
+                updatePreview();
+            }
+        }
+
+        // Auto-resize textarea
+        function autoResize() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        }
+        [htmlCode, cssCode, jsCode].forEach(el => el.addEventListener('input', autoResize));
+    </script>
+</body>
+</html><script>let n = 0;
+function contar() {
+  n++;
+  document.getElementById('num').textContent = n;
+}</script></body></html>
